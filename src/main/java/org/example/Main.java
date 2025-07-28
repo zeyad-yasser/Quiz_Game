@@ -1,17 +1,43 @@
 package org.example;
 
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        User[]  users  = new User[2];
+        Quiz quiz = new Quiz();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Welcome to the Quiz Application!..");
+        users[1] = new User();
+        System.out.println("Please enter your name: ");
+        users[1].userName = sc.nextLine();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        int noQuestions = quiz.getNoQuestions();
+        int finalScore = 0;
+        for (int i = 0; i < noQuestions; i++)
+        {
+            System.out.println("Question " + (i+1) + " of "+ noQuestions + " : ");
+            System.out.println(quiz.getQuestion()[i]);
+            System.out.println("Please enter your Answer: ");
+            char answer = sc.next().charAt(0);
+
+            if(answer == quiz.getQuestion()[i].correctAnswer)
+            {
+                System.out.println("Correct! ");
+                users[1].increaseUserRecord();
+            }
+            else {
+                System.out.println("Sorry, your answer is incorrect.");
+                System.out.println("Try again.");
+            }
+            System.out.println("Your Current Score is " + users[1].getUserRecord());
+           finalScore = users[1].getUserRecord();
         }
+        System.out.println("Quiz Complete! \nYour Final Score: "+ finalScore +"/" + noQuestions);
+
+
+        sc.close();
     }
 }
