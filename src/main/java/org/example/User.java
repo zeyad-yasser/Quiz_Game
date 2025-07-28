@@ -1,8 +1,8 @@
 package org.example;
 
 public class User {
-    String  userName;
-    int userRecord=0;
+    private String  userName;
+    private int userRecord=0;
     User(){}
     User(String userName, int userRecord) {
        this.userName=userName;

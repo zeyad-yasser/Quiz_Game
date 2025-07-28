@@ -11,8 +11,8 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         System.out.println("Welcome to the Quiz Application!..");
         users[1] = new User();
-        System.out.println("Please enter your name: ");
-        users[1].userName = sc.nextLine();
+        System.out.print("Please enter your name: ");
+        users[1].setUserName(sc.nextLine());
 
         int noQuestions = quiz.getNoQuestions();
         int finalScore = 0;
@@ -20,10 +20,10 @@ public class Main {
         {
             System.out.println("Question " + (i+1) + " of "+ noQuestions + " : ");
             System.out.println(quiz.getQuestion()[i]);
-            System.out.println("Please enter your Answer: ");
+            System.out.print("Please enter your Answer: ");
             char answer = sc.next().charAt(0);
 
-            if(answer == quiz.getQuestion()[i].correctAnswer)
+            if(answer == quiz.getQuestion()[i].getCorrectAnswer())
             {
                 System.out.println("Correct! ");
                 users[1].increaseUserRecord();
@@ -32,12 +32,13 @@ public class Main {
                 System.out.println("Sorry, your answer is incorrect.");
                 System.out.println("Try again.");
             }
-            System.out.println("Your Current Score is " + users[1].getUserRecord());
+            System.out.println("---------------------------------------\n **** Your Current Score is " + users[1].getUserRecord()+" ****");
            finalScore = users[1].getUserRecord();
         }
+        System.out.println("---------------------------------------");
         System.out.println("Quiz Complete! \nYour Final Score: "+ finalScore +"/" + noQuestions);
 
-
+        System.out.println("Thanks for playing, " + users[1].getUserName() +"!");
         sc.close();
     }
 }

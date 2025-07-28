@@ -20,5 +20,9 @@ public class Question {
     public char getCorrectAnswer() {
         return this.correctAnswer;
     }
+    @Override
+    public String toString() {
+        return questionText + "\n" + possibleAnswers;
+    }
 
     }
