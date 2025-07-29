@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1c43709c-0020-4513-80ea-a1b1ab07c27c" name="Changes" comment="First Running V1">
+    <list default="true" id="1c43709c-0020-4513-80ea-a1b1ab07c27c" name="Changes" comment="Running V2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Question.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Question.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Quiz.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Quiz.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +66,7 @@
       <option name="presentableId" value="Default" />
       <updated>1753703099272</updated>
       <workItem from="1753703100392" duration="2618000" />
-      <workItem from="1753706317942" duration="10807000" />
+      <workItem from="1753706317942" duration="13839000" />
     </task>
     <task id="LOCAL-00001" summary="Initial Commit">
       <option name="closed" value="true" />
@@ -87,7 +84,15 @@
       <option name="project" value="LOCAL" />
       <updated>1753717051894</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Running V2">
+      <option name="closed" value="true" />
+      <created>1753721791394</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1753721791394</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -124,6 +129,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial Commit" />
     <MESSAGE value="First Running V1" />
-    <option name="LAST_COMMIT_MESSAGE" value="First Running V1" />
+    <MESSAGE value="Running V2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Running V2" />
   </component>
 </project>

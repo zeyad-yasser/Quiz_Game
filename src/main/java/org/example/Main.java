@@ -13,11 +13,12 @@ public class Main {
         users[1] = new User();
         System.out.print("Please enter your name: ");
         users[1].setUserName(sc.nextLine());
-
         int noQuestions = quiz.getNoQuestions();
         int finalScore = 0;
+        System.out.println("\nHello "+users[1].getUserName()+"!"+ " Starting your quiz...\nYou will answer 5 random questions.");
         for (int i = 0; i < noQuestions; i++)
         {
+            System.out.println();
             System.out.println("Question " + (i+1) + " of "+ noQuestions + " : ");
             System.out.println(quiz.getQuestion()[i]);
             System.out.print("Please enter your Answer: ");
@@ -32,7 +33,7 @@ public class Main {
                 System.out.println("Sorry, your answer is incorrect.");
                 System.out.println("Try again.");
             }
-            System.out.println("---------------------------------------\n **** Your Current Score is " + users[1].getUserRecord()+" ****");
+            System.out.println("---------------------------------------\n **** Your Current Score is " + users[1].getUserRecord()+" / " +noQuestions+" ****");
            finalScore = users[1].getUserRecord();
         }
         System.out.println("---------------------------------------");
