@@ -1,26 +1,24 @@
 package org.example;
 
+
 public class User {
-    private String  userName;
-    private int userRecord=0;
-    User(){}
-    User(String userName, int userRecord) {
-       this.userName=userName;
-       this.userRecord= userRecord;
-   }
-    void setUserName(String userName) {
-       this.userName= userName;
-    }
-    void setUserRecord(int userRecord) { this.userRecord= userRecord;}
-    String getUserName() {
-        return this.userName;
-    }
-    int getUserRecord() {
-       return this.userRecord;
+    private String userName;
+    private int userRecord = 0;
+
+    public User(String userName) {
+        this.userName = userName;
     }
 
-    void increaseUserRecord() {
-        this.userRecord++;
+    public String getUserName() {
+        return userName;
     }
 
+    public int getUserRecord() {
+        return userRecord;
+    }
+
+    public void increaseUserRecord() {
+        userRecord++;
+    }
 }
+

@@ -1,45 +1,35 @@
 package org.example;
 
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+
+
+
 public class Main {
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
     public static void main(String[] args) {
-        User[]  users  = new User[2];
-        Quiz quiz = new Quiz();
         Scanner sc = new Scanner(System.in);
-        System.out.println("Welcome to the Quiz Application!..");
-        users[1] = new User();
-        System.out.print("Please enter your name: ");
-        users[1].setUserName(sc.nextLine());
-        int noQuestions = quiz.getNoQuestions();
-        int finalScore = 0;
-        System.out.println("\nHello "+users[1].getUserName()+"!"+ " Starting your quiz...\nYou will answer 5 random questions.");
-        for (int i = 0; i < noQuestions; i++)
-        {
-            System.out.println();
-            System.out.println("Question " + (i+1) + " of "+ noQuestions + " : ");
-            System.out.println(quiz.getQuestion()[i]);
-            System.out.print("Please enter your Answer: ");
-            char answer = sc.next().charAt(0);
+        logger.info("Quiz Application started");
 
-            if(answer == quiz.getQuestion()[i].getCorrectAnswer())
-            {
-                System.out.println("Correct! ");
-                users[1].increaseUserRecord();
-            }
-            else {
-                System.out.println("Sorry, your answer is incorrect.");
-                System.out.println("Try again.");
-            }
-            System.out.println("---------------------------------------\n **** Your Current Score is " + users[1].getUserRecord()+" / " +noQuestions+" ****");
-           finalScore = users[1].getUserRecord();
+        String name;
+        while (true) {
+            System.out.print("Please enter your name: ");
+            name = sc.nextLine().trim();
+            if (!name.isEmpty()) break;
+            logger.warn("Empty name entered");
+            System.out.println("Name cannot be empty. Try again.");
         }
-        System.out.println("---------------------------------------");
-        System.out.println("Quiz Complete! \nYour Final Score: "+ finalScore +"/" + noQuestions);
 
-        System.out.println("Thanks for playing, " + users[1].getUserName() +"!");
+        User user = new User(name);
+        Quiz quiz = new Quiz();
+        quiz.startQuiz(user, sc); // ✅ Pass Scanner to Quiz
+
+        logger.info("Quiz finished for user: {}", user.getUserName());
+        System.out.println("Thanks for playing, " + user.getUserName() + "!");
         sc.close();
     }
 }
